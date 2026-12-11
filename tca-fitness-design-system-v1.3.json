@@ -1,0 +1,1919 @@
+{
+  "schemaVersion": "1.0.3",
+  "project": {
+    "name": "TCA Fitness",
+    "type": "service-business website rebuild",
+    "designStatus": "v1.3 brand, core design, typography weights and footer content requirements confirmed; responsive refinements and assets pending",
+    "reference": "TCA-Fitness_MUv1_mobile.webp",
+    "referenceArtboardWidthPx": 500,
+    "referenceImageAvailableWidthPx": 102,
+    "referenceImageAvailableHeightPx": 2048,
+    "businessGoal": "Generate tailored request-a-quote inquiries for gym installations, layout planning and services. Replace the existing online store with a service-first website.",
+    "exclude": [
+      "Product catalog",
+      "Product pricing",
+      "Shopping cart",
+      "Checkout",
+      "Ecommerce product grids"
+    ],
+    "copyStatus": "Homepage mockup only: Lorem Ipsum for all content headings and marketing copy; retain practical interface labels. No actual business claims, hours, service locations or social URLs without confirmation.",
+    "referenceLimitations": "Uploaded homepage reference is a low-resolution scaled export. Brand palette, Nunito Sans, 500px mobile H1–H5 sizes, desktop H1, 50px section padding, 7px corner radius and sticky header with yellow 3pt divider are confirmed by user. Heading, button, hyperlink, body and navigation weights are confirmed. Remaining responsive sizes, component proportions and larger-device layouts are proposed. Do not infer business claims from placeholder text."
+  },
+  "implementation": {
+    "purpose": "Standalone design and layout specification to be interpreted by an AI coding assistant or implemented by a web developer in VS Code. JSON is not executable HTML or CSS.",
+    "responsiveResolution": "Use the matching breakpoint key, then apply any explicit section or component override. Unspecified properties inherit from tokens and shared components. Use mobile-first CSS media queries, min-width thresholds, and border-box sizing. Component and section widths are max widths unless stated otherwise; cap all at available container width. Grid tracks use minmax(0, 1fr) where equal width, and wrap CTA groups and headings when necessary.",
+    "responsiveObjectKeys": [
+      "desktop",
+      "laptop",
+      "tablet",
+      "mobile"
+    ],
+    "tokenReferenceSyntax": "A string beginning with $ references the dotted path from the root of this JSON. For a responsive token, resolve the active breakpoint value after dereferencing. Plain values are literal.",
+    "units": "Numeric dimensions ending in Px are CSS pixels; lineHeight is unitless; aspectRatio is width:height. Numeric percentage properties are percentages. CSS strings may include units explicitly.",
+    "mobileTypography": "For viewport widths 320 through 500, interpolate from mobileMinAt320Px to mobile fontSizePx, inclusive, using CSS clamp(min, calc(min + (max - min) * (100vw - 320px) / 180px), max) or equivalent precomputed vw formula. Hold maximum from 500 to 767px. Below 320px keep minimum and allow wrapping. For styles without a minimum use the mobile value.",
+    "previewMode": {
+      "showPlaceholderContent": true,
+      "placeholderImages": "Render ratio-preserving navy/gray gradient boxes labeled with asset name if local image missing. Dark overlay must maintain readable foreground. Use text logo fallback TCA FITNESS if brand SVG unavailable. Do not recreate actual logo from screenshot.",
+      "placeholderMetrics": "Render numeral placeholders and visibly mark them as sample values.",
+      "placeholderReviews": "Render labeled non-publishable review placeholders.",
+      "allowNetworkRequestsForMockup": false,
+      "forms": "Preview only; prevent form submission, storage and transmission.",
+      "fontLoading": "Use Nunito Sans in all text roles. Prefer local approved Nunito Sans font files; if network use is approved, load from the specified Google Fonts family. If offline and files unavailable, use the fallback font temporarily and mark the preview as a font fallback; do not silently fetch from a CDN.",
+      "scope": "Homepage only. No additional pages, ecommerce, backend, or production submissions.",
+      "copy": "Replace all content headings, paragraphs, descriptions, FAQ copy and review text with Lorem Ipsum in the preview; retain interface labels, brand name, and navigation/CTA labels. Display sample metrics without actual claims. Hours and service area remain placeholders until confirmed.",
+      "links": "Use valid same-page anchors for available sections. Missing destinations, including Facebook and unknown contact details, must be visually represented by noninteractive placeholders (no href=\"#\", fake URLs, empty href, or links to nonexistent pages)."
+    },
+    "productionMode": {
+      "hideUnapprovedContent": true,
+      "blockPublishWithUnverifiedClaims": true,
+      "requireFunctionalQuoteForm": true,
+      "requireRealAssetsAndAltText": true,
+      "noHorizontalOverflow": true
+    },
+    "inheritance": {
+      "inheritGlobalTokens": true,
+      "allowComponentOverrides": true,
+      "reuseSharedComponents": true,
+      "sectionOverridesWin": true
+    },
+    "suggestedStack": {
+      "mockup": "Semantic HTML, CSS and minimal vanilla JavaScript; no framework required",
+      "production": "Developer to confirm CMS, form integration and hosting"
+    },
+    "recommendedFiles": [
+      "index.html",
+      "styles.css",
+      "script.js",
+      "assets/",
+      "tca-fitness-design-system-v1.3.json"
+    ],
+    "textColorResolution": "On white and other light surfaces, use $tokens.colors.text (#0F122C) for ordinary text, including headings, paragraphs, links, form labels, placeholders and buttons. On dark navy backgrounds and dark photo overlays, use $tokens.colors.textOnDark (#FFFFFF). Resolve surface context before the default heading or body color. Gold/yellow are decorative accents, not ordinary text on white. Validation messages use navy text with a separate error-colored icon or border. Focus indicators may use a context-appropriate contrasting color.",
+    "typographyRules": "Use only established global typography tokens and explicit approved responsive overrides; do not invent one-off font sizes. Use Nunito Sans 400 and 700 only. General text links inherit surrounding font size and use 700; menu links are 400 except current page 700."
+  },
+  "breakpoints": {
+    "desktop": {
+      "minWidthPx": 1440,
+      "referenceViewportPx": 1920
+    },
+    "laptop": {
+      "minWidthPx": 1024,
+      "maxWidthPx": 1439,
+      "referenceViewportPx": 1366
+    },
+    "tablet": {
+      "minWidthPx": 768,
+      "maxWidthPx": 1023,
+      "referenceViewportPx": 768
+    },
+    "mobile": {
+      "minWidthPx": 0,
+      "maxWidthPx": 767,
+      "referenceViewportPx": 500,
+      "minimumDesignViewportPx": 320
+    }
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#0D132D",
+      "accent": "#F9B43D",
+      "light": "#F4F4F4",
+      "white": "#FFFFFF",
+      "text": "#0F122C",
+      "heading": "#0F122C",
+      "textOnDark": "#FFFFFF",
+      "border": "#DDDDDD",
+      "mutedText": "#0F122C",
+      "focus": "#0F122C",
+      "error": "#B42318",
+      "heroOverlay": "rgba(13, 19, 45, 0.76)",
+      "statisticsOverlay": "rgba(13, 19, 45, 0.80)",
+      "source": "All seven supplied palette colors and separate light-surface text color are confirmed. Dark navy #0D132D is distinct from text navy #0F122C. Gold #F9B43D remains the primary accent; yellow #FAD139 is used for the header divider and proposed accent hover. Muted blue and cream are available secondary colors, not assigned to new homepage sections. Border and error colors are functional supporting tokens; overlay opacity is proposed.",
+      "yellow": "#FAD139",
+      "mutedBlue": "#7981A6",
+      "cream": "#ECE8D4",
+      "focusOnDark": "#FAD139"
+    },
+    "typography": {
+      "families": {
+        "headings": "Nunito Sans, Arial, sans-serif",
+        "body": "Nunito Sans, Arial, sans-serif",
+        "buttons": "Nunito Sans, Arial, sans-serif",
+        "status": "Nunito Sans confirmed for all text; 400 Regular and 700 Bold used throughout."
+      },
+      "h1": {
+        "fontSizePx": {
+          "desktop": 75,
+          "laptop": 70,
+          "tablet": 65,
+          "mobile": 60
+        },
+        "mobileMinAt320Px": 40,
+        "fontWeight": 700,
+        "lineHeight": 1.12,
+        "fontFamily": "$tokens.typography.families.headings",
+        "color": "$tokens.colors.heading",
+        "letterSpacingPx": 0
+      },
+      "h2": {
+        "fontSizePx": {
+          "desktop": 65,
+          "laptop": 60,
+          "tablet": 55,
+          "mobile": 50
+        },
+        "mobileMinAt320Px": 36,
+        "fontWeight": 700,
+        "lineHeight": 1.15,
+        "fontFamily": "$tokens.typography.families.headings",
+        "color": "$tokens.colors.heading",
+        "letterSpacingPx": 0
+      },
+      "h3": {
+        "fontSizePx": {
+          "desktop": 45,
+          "laptop": 42,
+          "tablet": 40,
+          "mobile": 35
+        },
+        "mobileMinAt320Px": 28,
+        "fontWeight": 700,
+        "lineHeight": 1.18,
+        "fontFamily": "$tokens.typography.families.headings",
+        "color": "$tokens.colors.heading",
+        "letterSpacingPx": 0
+      },
+      "formHeading": {
+        "fontSizePx": {
+          "desktop": 45,
+          "laptop": 42,
+          "tablet": 40,
+          "mobile": 35
+        },
+        "mobileMinAt320Px": 28,
+        "fontWeight": 700,
+        "lineHeight": 1.2,
+        "fontFamily": "$tokens.typography.families.headings",
+        "color": "$tokens.colors.heading"
+      },
+      "h4": {
+        "fontSizePx": {
+          "desktop": 40,
+          "laptop": 36,
+          "tablet": 33,
+          "mobile": 30
+        },
+        "mobileMinAt320Px": 24,
+        "fontWeight": 700,
+        "lineHeight": 1.25,
+        "fontFamily": "$tokens.typography.families.headings",
+        "color": "$tokens.colors.heading"
+      },
+      "h5": {
+        "fontSizePx": {
+          "desktop": 30,
+          "laptop": 28,
+          "tablet": 26,
+          "mobile": 25
+        },
+        "mobileMinAt320Px": 21,
+        "fontWeight": 700,
+        "lineHeight": 1.3,
+        "fontFamily": "$tokens.typography.families.headings",
+        "color": "$tokens.colors.heading"
+      },
+      "h6": {
+        "fontSizePx": {
+          "desktop": 24,
+          "laptop": 22,
+          "tablet": 20,
+          "mobile": 18
+        },
+        "mobileMinAt320Px": 17,
+        "fontWeight": 700,
+        "lineHeight": 1.3,
+        "fontFamily": "$tokens.typography.families.headings",
+        "color": "$tokens.colors.heading"
+      },
+      "body": {
+        "fontSizePx": {
+          "desktop": 18,
+          "laptop": 18,
+          "tablet": 18,
+          "mobile": 18
+        },
+        "mobileMinAt320Px": 18,
+        "fontWeight": 400,
+        "lineHeight": 1.6,
+        "fontFamily": "$tokens.typography.families.body",
+        "color": "$tokens.colors.text"
+      },
+      "button": {
+        "fontSizePx": {
+          "desktop": 18,
+          "laptop": 18,
+          "tablet": 18,
+          "mobile": 18
+        },
+        "mobileMinAt320Px": 17,
+        "fontWeight": 700,
+        "lineHeight": 1.2,
+        "fontFamily": "$tokens.typography.families.buttons",
+        "textTransform": "uppercase",
+        "letterSpacingPx": 0.7
+      },
+      "statistic": {
+        "fontSizePx": {
+          "desktop": 90,
+          "laptop": 85,
+          "tablet": 80,
+          "mobile": 75
+        },
+        "mobileMinAt320Px": 54,
+        "fontWeight": 700,
+        "lineHeight": 1.0,
+        "fontFamily": "$tokens.typography.families.headings",
+        "letterSpacingPx": -1,
+        "color": "$tokens.colors.heading"
+      },
+      "formLabel": {
+        "fontSizePx": {
+          "desktop": 16,
+          "laptop": 16,
+          "tablet": 16,
+          "mobile": 16
+        },
+        "mobileMinAt320Px": 16,
+        "fontWeight": 400,
+        "lineHeight": 1.35,
+        "fontFamily": "$tokens.typography.families.body",
+        "color": "$tokens.colors.text"
+      },
+      "formInput": {
+        "fontSizePx": {
+          "desktop": 18,
+          "laptop": 18,
+          "tablet": 18,
+          "mobile": 18
+        },
+        "mobileMinAt320Px": 16,
+        "fontWeight": 400,
+        "lineHeight": 1.4,
+        "fontFamily": "$tokens.typography.families.body",
+        "color": "$tokens.colors.text"
+      },
+      "small": {
+        "fontSizePx": {
+          "desktop": 14,
+          "laptop": 14,
+          "tablet": 14,
+          "mobile": 14
+        },
+        "mobileMinAt320Px": 14,
+        "fontWeight": 400,
+        "lineHeight": 1.5,
+        "fontFamily": "$tokens.typography.families.body",
+        "color": "$tokens.colors.text"
+      },
+      "nav": {
+        "fontSizePx": {
+          "desktop": 18,
+          "laptop": 17,
+          "tablet": 17,
+          "mobile": 18
+        },
+        "mobileMinAt320Px": 16,
+        "fontWeight": 400,
+        "lineHeight": 1.25,
+        "fontFamily": "$tokens.typography.families.body",
+        "activeFontWeight": 700
+      },
+      "sectionHeadingCase": "Title Case",
+      "bodyCase": "Sentence case",
+      "buttonCase": "Uppercase per reference",
+      "language": "en-US",
+      "oxfordComma": true,
+      "emDash": false,
+      "paragraphMaxWidthPx": 720,
+      "headingBottomMarginPx": {
+        "desktop": 24,
+        "laptop": 22,
+        "tablet": 20,
+        "mobile": 18
+      },
+      "paragraphBottomMarginPx": 16,
+      "fontSource": {
+        "family": "Nunito Sans",
+        "provider": "Google Fonts",
+        "referenceUrl": "https://fonts.google.com/specimen/Nunito+Sans",
+        "requiredWeights": [
+          400,
+          700
+        ],
+        "fontDisplay": "swap",
+        "localFontPreferred": true,
+        "networkLoadingRequiresApproval": true
+      },
+      "confirmationStatus": {
+        "headingFamily": "confirmed",
+        "headingWeight": 700,
+        "allTextFamily": "confirmed",
+        "desktopH1Px": 75,
+        "mobileReferenceWidthPx": 500,
+        "mobileH1ThroughH5Px": [
+          60,
+          50,
+          35,
+          30,
+          25
+        ],
+        "remainingSizes": "proposed",
+        "bodyWeight": 400,
+        "buttonWeight": 700,
+        "otherWeights": "Form labels and other utility text use 400 by default.",
+        "mobileScalingBelow500": "proposed, retained from previous version",
+        "hyperlinkWeight": 700,
+        "inactiveMenuWeight": 400,
+        "currentPageMenuWeight": 700
+      },
+      "hyperlink": {
+        "fontFamily": "$tokens.typography.families.body",
+        "fontWeight": 700,
+        "fontSize": "inherit",
+        "lineHeight": "inherit",
+        "color": "inherit",
+        "textDecoration": "underline",
+        "status": "confirmed weight; inherit surrounding size and surface text color"
+      },
+      "weightRules": {
+        "headings": 700,
+        "buttons": 700,
+        "hyperlinks": 700,
+        "bodyText": 400,
+        "inactiveMenuItems": 400,
+        "currentPageMenuItem": 700,
+        "otherUI": 400,
+        "precedence": "Navigation menu links override general hyperlink weight: regular except the current page, which is bold. Buttons remain bold, including quote CTAs in navigation. Apply the same rule to header, mobile drawer and footer quick-link menus."
+      }
+    },
+    "layout": {
+      "boxSizing": "border-box",
+      "containerWidth": "100%",
+      "containerMaxWidthPx": 1310,
+      "containerAlign": "center",
+      "pagePaddingInlinePx": {
+        "desktop": 30,
+        "laptop": 30,
+        "tablet": 25,
+        "mobile": 20
+      },
+      "sectionPaddingBlockPx": {
+        "desktop": 50,
+        "laptop": 50,
+        "tablet": 50,
+        "mobile": 50
+      },
+      "standardColumnGapPx": {
+        "desktop": 40,
+        "laptop": 32,
+        "tablet": 25,
+        "mobile": 20
+      },
+      "standardRowGapPx": {
+        "desktop": 30,
+        "laptop": 25,
+        "tablet": 24,
+        "mobile": 20
+      },
+      "mobileInnerContentMaxWidthPx": 400,
+      "mobileCopyMaxWidthPx": 380,
+      "mobileWideMediaMaxWidthPx": 460,
+      "mobileSectionAlignment": "center",
+      "desktopDefaultAlignment": "left",
+      "overflowX": "clip decorative elements only; resolve content overflow at source",
+      "alternateNeighboringSectionBackgrounds": true,
+      "contentMaxWidthDefinition": "1310px maximum inner content width excluding the outer viewport padding."
+    },
+    "spacingPx": {
+      "xs": 8,
+      "sm": 12,
+      "md": 20,
+      "lg": 30,
+      "xl": 40,
+      "2xl": 50,
+      "3xl": 70
+    },
+    "radiiPx": {
+      "none": 0,
+      "button": 7,
+      "input": 7,
+      "card": 7,
+      "image": 7,
+      "iconTile": 7,
+      "accordion": 7,
+      "form": 7
+    },
+    "shadows": {
+      "none": "none",
+      "card": "0 3px 10px rgba(13,19,45,0.08)",
+      "image": "0 4px 12px rgba(13,19,45,0.14)",
+      "form": "0 4px 16px rgba(13,19,45,0.20)"
+    },
+    "icons": {
+      "library": "lucide",
+      "style": "outline",
+      "strokeWidthPx": 1.75,
+      "color": "$tokens.colors.accent",
+      "inlineSizePx": {
+        "desktop": 20,
+        "laptop": 20,
+        "tablet": 20,
+        "mobile": 20
+      },
+      "featureSizePx": {
+        "desktop": 42,
+        "laptop": 40,
+        "tablet": 36,
+        "mobile": 32
+      },
+      "serviceSizePx": {
+        "desktop": 48,
+        "laptop": 44,
+        "tablet": 40,
+        "mobile": 36
+      },
+      "accordionSizePx": 24
+    },
+    "motion": {
+      "durationMs": 180,
+      "easing": "ease-in-out",
+      "respectPrefersReducedMotion": true
+    }
+  },
+  "components": {
+    "section": {
+      "containerMaxWidthPx": "$tokens.layout.containerMaxWidthPx",
+      "paddingInlinePx": "$tokens.layout.pagePaddingInlinePx",
+      "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx",
+      "gapPx": "$tokens.layout.standardColumnGapPx",
+      "defaultBackground": "$tokens.colors.white",
+      "alignment": "$tokens.layout.desktopDefaultAlignment",
+      "mobileAlignment": "center"
+    },
+    "header": {
+      "background": "$tokens.colors.primary",
+      "textColor": "$tokens.colors.white",
+      "borderBottom": {
+        "widthPx": 4,
+        "sourceWidthPt": 3,
+        "style": "solid",
+        "color": "$tokens.colors.yellow"
+      },
+      "heightPx": {
+        "desktop": 96,
+        "laptop": 88,
+        "tablet": 84,
+        "mobile": 80
+      },
+      "logoMaxWidthPx": {
+        "desktop": 175,
+        "laptop": 155,
+        "tablet": 135,
+        "mobile": 120
+      },
+      "logoHeight": "auto",
+      "logoAlign": "left",
+      "contentAlign": "center",
+      "sticky": true,
+      "navVisibility": {
+        "desktop": "inline",
+        "laptop": "inline",
+        "tablet": "drawer",
+        "mobile": "drawer"
+      },
+      "mobileLayout": [
+        "logo",
+        "quoteButton",
+        "menuToggle"
+      ],
+      "mobileGapPx": 12,
+      "menuIcon": "menu",
+      "menuIconSizePx": 28,
+      "drawer": {
+        "background": "$tokens.colors.primary",
+        "textColor": "$tokens.colors.white",
+        "placement": "right",
+        "width": "min(90vw, 380px)",
+        "closeIcon": "x",
+        "closeOnEscape": true,
+        "trapFocus": true,
+        "closeOnNavigation": true,
+        "navigationTypography": "$tokens.typography.nav"
+      },
+      "compactMobile": {
+        "maxViewportWidthPx": 399,
+        "logoMaxWidthPx": 90,
+        "gapPx": 8,
+        "menuToggleMinWidthPx": 44,
+        "quoteButtonFontSizePx": 15,
+        "quoteButtonPaddingInlinePx": 8,
+        "heightBehavior": "auto with 12px block padding; if logo, CTA, and menu do not fit, move CTA to second row without hiding it"
+      },
+      "position": "sticky",
+      "topPx": 0,
+      "zIndex": 1000,
+      "stickyBehavior": "Remain at the top of the viewport on all four breakpoints. Keep the header in normal document flow. Do not place it inside an ancestor with clipping or scrolling that prevents sticky positioning. Keep the yellow divider visible while scrolling.",
+      "anchorOffset": "Use the actual rendered sticky header height plus 16px for scroll-padding-top or anchor scroll-margin-top, including when the compact mobile header wraps.",
+      "navigationTypography": "$tokens.typography.nav",
+      "currentPageBehavior": "Use 700 for Home on this single-page mockup and 400 for other menu items. Do not treat in-page section anchors as separate current pages."
+    },
+    "button": {
+      "typography": "$tokens.typography.button",
+      "borderRadiusPx": "$tokens.radiiPx.button",
+      "minHeightPx": 44,
+      "paddingInlinePx": {
+        "desktop": 24,
+        "laptop": 22,
+        "tablet": 20,
+        "mobile": 18
+      },
+      "paddingBlockPx": 10,
+      "borderWidthPx": 2,
+      "gapPx": 8,
+      "transition": "background-color, color, border-color",
+      "variants": {
+        "outlineLight": {
+          "background": "transparent",
+          "textColor": "$tokens.colors.text",
+          "borderColor": "$tokens.colors.accent",
+          "hoverBackground": "$tokens.colors.accent",
+          "hoverTextColor": "$tokens.colors.text"
+        },
+        "outlineDark": {
+          "background": "transparent",
+          "textColor": "$tokens.colors.white",
+          "borderColor": "$tokens.colors.accent",
+          "hoverBackground": "$tokens.colors.accent",
+          "hoverTextColor": "$tokens.colors.text"
+        },
+        "filledGold": {
+          "background": "$tokens.colors.accent",
+          "textColor": "$tokens.colors.text",
+          "borderColor": "$tokens.colors.accent",
+          "hoverBackground": "$tokens.colors.yellow"
+        },
+        "textLink": {
+          "background": "transparent",
+          "textColor": "$tokens.colors.text",
+          "borderWidthPx": 0,
+          "underlineColor": "$tokens.colors.accent",
+          "underlineThicknessPx": 3,
+          "underlineOffsetPx": 5,
+          "paddingInlinePx": 0
+        },
+        "textLinkDark": {
+          "background": "transparent",
+          "textColor": "$tokens.colors.white",
+          "borderWidthPx": 0,
+          "underlineColor": "$tokens.colors.accent",
+          "underlineThicknessPx": 3,
+          "underlineOffsetPx": 5,
+          "paddingInlinePx": 0
+        }
+      },
+      "focusOutline": "2px solid currentColor",
+      "focusOutlineOffsetPx": 4
+    },
+    "image": {
+      "borderRadiusPx": "$tokens.radiiPx.image",
+      "boxShadow": "$tokens.shadows.image",
+      "width": "100%",
+      "objectFit": "cover",
+      "objectPosition": "center",
+      "defaultAspectRatio": "4:3",
+      "loading": "lazy",
+      "reserveSpace": true
+    },
+    "backgroundImage": {
+      "objectFit": "cover",
+      "objectPosition": "center",
+      "repeat": "no-repeat",
+      "backgroundSize": "cover",
+      "overlayColor": "$tokens.colors.heroOverlay",
+      "foregroundColor": "$tokens.colors.white",
+      "fallbackColor": "$tokens.colors.primary"
+    },
+    "quoteForm": {
+      "background": "$tokens.colors.light",
+      "textColor": "$tokens.colors.text",
+      "headingStyle": "$tokens.typography.formHeading",
+      "headingAlignment": "center",
+      "descriptionAlignment": "center",
+      "fieldAlignment": "left",
+      "maxWidthPx": {
+        "desktop": 480,
+        "laptop": 450,
+        "tablet": 440,
+        "mobile": 400
+      },
+      "paddingPx": {
+        "desktop": 40,
+        "laptop": 35,
+        "tablet": 30,
+        "mobile": 35
+      },
+      "borderRadiusPx": "$tokens.radiiPx.form",
+      "border": {
+        "widthPx": 1,
+        "color": "$tokens.colors.white"
+      },
+      "boxShadow": "$tokens.shadows.form",
+      "fieldGapPx": 18,
+      "labelGapPx": 6,
+      "fieldHeightPx": 46,
+      "textareaMinHeightPx": 125,
+      "inputBackground": "$tokens.colors.white",
+      "inputBorderColor": "$tokens.colors.border",
+      "inputBorderRadiusPx": "$tokens.radiiPx.input",
+      "inputPaddingPx": 12,
+      "buttonVariant": "outlineLight",
+      "buttonAlign": "center",
+      "fieldColumns": 1,
+      "requiredIndicator": "*",
+      "requireLabels": true,
+      "validation": "Inline accessible field errors with summary and focus management",
+      "endpoint": null,
+      "submitEnabledInProduction": false
+    },
+    "featureItem": {
+      "background": "transparent",
+      "textColor": "$tokens.colors.white",
+      "alignment": "center",
+      "iconSizePx": "$tokens.icons.featureSizePx",
+      "iconColor": "$tokens.colors.accent",
+      "headingStyle": "$tokens.typography.h4",
+      "iconHeadingGapPx": 10,
+      "showDescription": false
+    },
+    "serviceCard": {
+      "background": "$tokens.colors.white",
+      "textColor": "$tokens.colors.text",
+      "headingStyle": "$tokens.typography.h3",
+      "alignment": "center",
+      "width": "100%",
+      "maxWidthPx": {
+        "desktop": 520,
+        "laptop": 460,
+        "tablet": 400,
+        "mobile": 380
+      },
+      "paddingPx": {
+        "desktop": 40,
+        "laptop": 35,
+        "tablet": 30,
+        "mobile": 35
+      },
+      "paddingTopPx": {
+        "desktop": 60,
+        "laptop": 55,
+        "tablet": 50,
+        "mobile": 50
+      },
+      "borderRadiusPx": "$tokens.radiiPx.card",
+      "boxShadow": "none",
+      "equalHeightPerRow": true,
+      "iconTile": {
+        "background": "$tokens.colors.primary",
+        "sizePx": {
+          "desktop": 96,
+          "laptop": 90,
+          "tablet": 84,
+          "mobile": 80
+        },
+        "radiusPx": "$tokens.radiiPx.iconTile",
+        "iconSizePx": "$tokens.icons.serviceSizePx",
+        "iconColor": "$tokens.colors.accent",
+        "placement": "top center",
+        "overlapTopPx": {
+          "desktop": 45,
+          "laptop": 42,
+          "tablet": 40,
+          "mobile": 40
+        }
+      },
+      "headingToBodyGapPx": 16,
+      "bodyToButtonGapPx": 24,
+      "buttonVariant": "textLink"
+    },
+    "statCard": {
+      "background": "$tokens.colors.light",
+      "maxWidthPx": {
+        "desktop": 310,
+        "laptop": 310,
+        "tablet": 340,
+        "mobile": 300
+      },
+      "width": "100%",
+      "paddingPx": {
+        "desktop": 28,
+        "laptop": 25,
+        "tablet": 25,
+        "mobile": 25
+      },
+      "borderRadiusPx": "$tokens.radiiPx.card",
+      "boxShadow": "$tokens.shadows.card",
+      "alignment": "left",
+      "numberStyle": "$tokens.typography.statistic",
+      "suffixColor": "$tokens.colors.accent",
+      "labelStyle": "$tokens.typography.h4",
+      "descriptionStyle": "$tokens.typography.body",
+      "numberToLabelGapPx": 8,
+      "labelToDescriptionGapPx": 8,
+      "equalHeightPerRow": true
+    },
+    "accordion": {
+      "headerBackground": "$tokens.colors.accent",
+      "headerTextColor": "$tokens.colors.text",
+      "questionStyle": "$tokens.typography.h5",
+      "answerBackground": "$tokens.colors.light",
+      "answerTextColor": "$tokens.colors.text",
+      "radiusPx": "$tokens.radiiPx.accordion",
+      "headerPaddingPx": {
+        "desktop": 18,
+        "laptop": 16,
+        "tablet": 16,
+        "mobile": 15
+      },
+      "answerPaddingPx": {
+        "desktop": 22,
+        "laptop": 20,
+        "tablet": 20,
+        "mobile": 20
+      },
+      "headerMinHeightPx": 50,
+      "itemGapPx": 10,
+      "iconSizePx": "$tokens.icons.accordionSizePx",
+      "closedIcon": "circle-plus",
+      "openIcon": "circle-minus",
+      "iconAlign": "right",
+      "allowMultipleOpen": false,
+      "initialOpenIndex": 0,
+      "questionAlignment": "left",
+      "answerAlignment": "left",
+      "animationMs": 180,
+      "accessibility": "Use a real button per question, aria-expanded, aria-controls, matching panel IDs and keyboard focus."
+    },
+    "bulletList": {
+      "marker": "small gold square",
+      "markerColor": "$tokens.colors.accent",
+      "markerSizePx": 9,
+      "textStyle": "$tokens.typography.body",
+      "gapPx": 8,
+      "markerTextGapPx": 12,
+      "align": "left",
+      "indentPx": 0
+    },
+    "reviewCard": {
+      "background": "$tokens.colors.light",
+      "textColor": "$tokens.colors.text",
+      "alignment": "center",
+      "maxWidthPx": {
+        "desktop": 420,
+        "laptop": 420,
+        "tablet": 420,
+        "mobile": 340
+      },
+      "paddingPx": {
+        "desktop": 35,
+        "laptop": 30,
+        "tablet": 30,
+        "mobile": 30
+      },
+      "borderRadiusPx": "$tokens.radiiPx.card",
+      "boxShadow": "none",
+      "starColor": "$tokens.colors.accent",
+      "starSizePx": 24,
+      "starGapPx": 5,
+      "starCountForPreviewOnly": 5,
+      "ratingToCopyGapPx": 18,
+      "equalHeightPerRow": true,
+      "hideUnverifiedReviewsInProduction": true
+    },
+    "footer": {
+      "background": "$tokens.colors.primary",
+      "textColor": "$tokens.colors.white",
+      "headingColor": "$tokens.colors.white",
+      "linkColor": "$tokens.colors.white",
+      "linkHoverColor": "$tokens.colors.accent",
+      "iconColor": "$tokens.colors.accent",
+      "logoMaxWidthPx": {
+        "desktop": 200,
+        "laptop": 180,
+        "tablet": 165,
+        "mobile": 160
+      },
+      "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx",
+      "layout": {
+        "desktop": "three columns",
+        "laptop": "three columns",
+        "tablet": "two columns",
+        "mobile": "centered logo, two columns, centered closing copy and CTA"
+      },
+      "linkContactColumnsMobile": 2,
+      "gapPx": 25,
+      "bottomBar": {
+        "background": "$tokens.colors.white",
+        "textColor": "$tokens.colors.text",
+        "align": "center",
+        "paddingBlockPx": 18,
+        "fontStyle": "$tokens.typography.small"
+      },
+      "headingTypography": "$tokens.typography.h5",
+      "bodyTypography": "$tokens.typography.body",
+      "quickLinkTypography": "$tokens.typography.nav",
+      "hyperlinkTypography": "$tokens.typography.hyperlink",
+      "contactIconSizePx": "$tokens.icons.inlineSizePx",
+      "socialIconSizePx": "$tokens.icons.inlineSizePx",
+      "socialIconMinTouchTargetPx": 44,
+      "contactRowAlignment": "icon aligned to first line of text; wrap longer hours and service area text without clipping",
+      "contactRows": [
+        "Phone",
+        "Email",
+        "Hours",
+        "Service Area"
+      ],
+      "socialPlatforms": [
+        "Facebook"
+      ],
+      "socialPlacement": "Below contact information; gold Facebook icon on navy, aligned with contact column. Display as a noninteractive labeled placeholder until URL confirmed."
+    },
+    "imageTextSplit": {
+      "inherit": "$components.section",
+      "imageComponent": "$components.image",
+      "columnTemplate": {
+        "desktop": "1fr 1fr",
+        "laptop": "1fr 1fr",
+        "tablet": "1fr",
+        "mobile": "1fr"
+      },
+      "headingStyle": "$tokens.typography.h2",
+      "bodyStyle": "$tokens.typography.body",
+      "copyGapPx": 20,
+      "actionAlign": "inherit from section text alignment"
+    },
+    "heroWithQuoteForm": {
+      "inherit": "$components.section",
+      "backgroundComponent": "$components.backgroundImage",
+      "formComponent": "$components.quoteForm",
+      "headingStyle": "$tokens.typography.h1",
+      "bodyStyle": "$tokens.typography.body",
+      "copyGapPx": 20
+    }
+  },
+  "assets": {
+    "logoLight": {
+      "path": "assets/tca-logo-light.svg",
+      "alt": "TCA Fitness logo",
+      "aspectRatio": "auto",
+      "status": "pending",
+      "previewFallback": "labeled placeholder with matching aspect ratio"
+    },
+    "logoDark": {
+      "path": "assets/tca-logo-dark.svg",
+      "alt": "TCA Fitness logo",
+      "aspectRatio": "auto",
+      "status": "pending",
+      "previewFallback": "labeled placeholder with matching aspect ratio"
+    },
+    "heroGym": {
+      "path": "assets/hero-gym.webp",
+      "alt": "Gym installation with fitness equipment",
+      "aspectRatio": "16:9",
+      "status": "pending",
+      "previewFallback": "labeled placeholder with matching aspect ratio"
+    },
+    "introGym": {
+      "path": "assets/intro-gym.webp",
+      "alt": "Gym interior featuring exercise equipment",
+      "aspectRatio": "4:3",
+      "status": "pending",
+      "previewFallback": "labeled placeholder with matching aspect ratio"
+    },
+    "servicesGym": {
+      "path": "assets/services-gym.webp",
+      "alt": "Completed fitness facility layout",
+      "aspectRatio": "16:9",
+      "status": "pending",
+      "previewFallback": "labeled placeholder with matching aspect ratio"
+    },
+    "statisticsGym": {
+      "path": "assets/statistics-gym.webp",
+      "alt": "Fitness facility background",
+      "aspectRatio": "16:9",
+      "status": "pending",
+      "previewFallback": "labeled placeholder with matching aspect ratio"
+    },
+    "serviceAreaMap": {
+      "path": "assets/florida-service-area-map.svg",
+      "alt": "Illustrative Florida map; actual coverage to be confirmed",
+      "aspectRatio": "3:2",
+      "status": "pending",
+      "previewFallback": "labeled placeholder with matching aspect ratio"
+    },
+    "closingGym": {
+      "path": "assets/closing-gym.webp",
+      "alt": "Completed gym installation",
+      "aspectRatio": "4:3",
+      "status": "pending",
+      "previewFallback": "labeled placeholder with matching aspect ratio"
+    }
+  },
+  "site": {
+    "language": "en-US",
+    "brandName": "TCA Fitness",
+    "primaryAction": {
+      "label": "Request a Quote",
+      "href": "#request-a-quote"
+    },
+    "proposedNavigation": [
+      {
+        "label": "Home",
+        "href": "#home",
+        "currentPage": true
+      },
+      {
+        "label": "About Us",
+        "href": "#about",
+        "currentPage": false
+      },
+      {
+        "label": "Services",
+        "href": "#services",
+        "currentPage": false
+      },
+      {
+        "label": "Service Areas",
+        "href": "#service-areas",
+        "currentPage": false
+      },
+      {
+        "label": "Contact",
+        "href": "#request-a-quote",
+        "currentPage": false
+      }
+    ],
+    "contact": {
+      "phone": null,
+      "publicEmail": null,
+      "address": null,
+      "serviceAreas": [],
+      "socialLinks": [
+        {
+          "platform": "Facebook",
+          "label": "Facebook",
+          "icon": "facebook",
+          "href": null,
+          "status": "URL pending client confirmation",
+          "previewBehavior": "Display a noninteractive Facebook icon with accessible label; never create a fake URL or dead link."
+        }
+      ],
+      "status": "Client confirmation required. No phone, public email, address, business hours, service locations or Facebook URL inferred.",
+      "hours": null
+    },
+    "globalAccessibility": {
+      "standard": "Aim for WCAG 2.2 AA",
+      "minimumTouchTargetPx": 44,
+      "minimumNormalTextContrastRatio": 4.5,
+      "minimumLargeTextContrastRatio": 3,
+      "keyboardNavigation": true,
+      "visibleFocus": true,
+      "semanticLandmarks": true,
+      "skipToMainContent": true,
+      "oneH1PerPage": true,
+      "meaningfulHeadingOrder": true,
+      "decorativeIconsAriaHidden": true,
+      "reducedMotion": true,
+      "noPlaceholderAsLabel": true,
+      "goldUsage": "Use gold for accents and backgrounds with navy text; avoid gold body text on white. Decorative stars may be gold; convey verified ratings as accessible text."
+    }
+  },
+  "pages": {
+    "home": {
+      "path": "/",
+      "status": "mockup draft",
+      "sectionOrder": [
+        "header",
+        "home",
+        "features",
+        "about",
+        "services",
+        "statistics",
+        "faq",
+        "service-areas",
+        "reviews",
+        "contact",
+        "footer"
+      ],
+      "sections": [
+        {
+          "id": "header",
+          "component": "header",
+          "landmark": "header",
+          "background": "$tokens.colors.primary",
+          "logo": "$assets.logoLight",
+          "navigation": "$site.proposedNavigation",
+          "quoteButton": {
+            "label": "Request a Quote",
+            "href": "#request-a-quote",
+            "variant": "outlineDark"
+          },
+          "mobileContentOrder": [
+            "logo",
+            "quoteButton",
+            "menuToggle"
+          ]
+        },
+        {
+          "id": "home",
+          "component": "heroWithQuoteForm",
+          "landmark": "main starts here",
+          "background": "$tokens.colors.primary",
+          "backgroundImage": {
+            "asset": "$assets.heroGym",
+            "overlay": "$tokens.colors.heroOverlay",
+            "placement": "full bleed top region on mobile; full bleed entire hero on tablet, laptop and desktop",
+            "mobileBackgroundHeightPx": 790,
+            "mobileBackgroundHeightBehavior": "Scale with content if title wraps or user zooms. Use min-height and responsive overlap rather than clipping.",
+            "mobilePosition": "center top"
+          },
+          "layout": {
+            "columns": {
+              "desktop": 2,
+              "laptop": 2,
+              "tablet": 1,
+              "mobile": 1
+            },
+            "columnTemplate": {
+              "desktop": "1.15fr 0.85fr",
+              "laptop": "1.1fr 0.9fr",
+              "tablet": "1fr",
+              "mobile": "1fr"
+            },
+            "alignItems": "center",
+            "gapPx": {
+              "desktop": 65,
+              "laptop": 45,
+              "tablet": 35,
+              "mobile": 45
+            },
+            "mobileOrder": [
+              "heroCopy",
+              "quoteForm"
+            ],
+            "mobileFormPlacement": "centered below hero copy, crossing the lower edge of the photo into the solid navy background",
+            "mobileFormOverlapTargetPx": 120,
+            "mobileFormMaxWidthPx": 400
+          },
+          "heroCopy": {
+            "alignment": {
+              "desktop": "left",
+              "laptop": "left",
+              "tablet": "center",
+              "mobile": "center"
+            },
+            "maxWidthPx": {
+              "desktop": 730,
+              "laptop": 630,
+              "tablet": 620,
+              "mobile": 400
+            },
+            "heading": {
+              "tag": "h1",
+              "style": "$tokens.typography.h1",
+              "color": "$tokens.colors.white",
+              "text": "Gym Installs, Planning, & Services",
+              "mobilePreferredLineBreaks": [
+                "Gym Installs,",
+                "Planning,",
+                "& Services"
+              ],
+              "wrap": "normal; line breaks are preferred, not forced at narrow widths"
+            },
+            "paragraph": {
+              "text": "Tailored fitness facility solutions for your space, goals, and equipment needs. Additional introductory copy will be added after content approval.",
+              "status": "placeholder",
+              "publish": false
+            },
+            "paragraphColor": "$tokens.colors.white",
+            "actions": [
+              {
+                "label": "About Us",
+                "href": "#about",
+                "variant": "textLinkDark"
+              },
+              {
+                "label": "Services",
+                "href": "#services",
+                "variant": "textLinkDark"
+              }
+            ],
+            "actionGapPx": 25
+          },
+          "quoteForm": {
+            "id": "request-a-quote",
+            "component": "quoteForm",
+            "heading": {
+              "tag": "h2",
+              "style": "$tokens.typography.formHeading",
+              "text": "Request a Quote"
+            },
+            "description": {
+              "text": "Tell us about your project and the solutions you are looking for.",
+              "status": "placeholder",
+              "publish": false
+            },
+            "fields": [
+              {
+                "id": "name",
+                "label": "Name",
+                "type": "text",
+                "required": true,
+                "autocomplete": "name"
+              },
+              {
+                "id": "email",
+                "label": "Email",
+                "type": "email",
+                "required": true,
+                "autocomplete": "email"
+              },
+              {
+                "id": "phone",
+                "label": "Phone",
+                "type": "tel",
+                "required": false,
+                "autocomplete": "tel"
+              },
+              {
+                "id": "location",
+                "label": "Project Location",
+                "type": "text",
+                "required": false,
+                "autocomplete": "off"
+              },
+              {
+                "id": "details",
+                "label": "Tell Us About Your Project",
+                "type": "textarea",
+                "required": true
+              }
+            ],
+            "submitLabel": "Request a Quote",
+            "status": "Proposed fields, not final. No submission endpoint configured."
+          },
+          "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx"
+        },
+        {
+          "id": "features",
+          "component": "featureGrid",
+          "background": "$tokens.colors.primary",
+          "columns": {
+            "desktop": 4,
+            "laptop": 4,
+            "tablet": 2,
+            "mobile": 2
+          },
+          "gapPx": {
+            "desktop": 30,
+            "laptop": 25,
+            "tablet": 24,
+            "mobile": 28
+          },
+          "alignment": "center",
+          "maxWidthPx": {
+            "desktop": 1100,
+            "laptop": 1000,
+            "tablet": 700,
+            "mobile": 380
+          },
+          "items": [
+            {
+              "icon": "dumbbell",
+              "title": {
+                "text": "Gym Installs",
+                "status": "placeholder",
+                "publish": false
+              }
+            },
+            {
+              "icon": "ruler",
+              "title": {
+                "text": "Layout Planning",
+                "status": "placeholder",
+                "publish": false
+              }
+            },
+            {
+              "icon": "settings",
+              "title": {
+                "text": "Fitness Services",
+                "status": "placeholder",
+                "publish": false
+              }
+            },
+            {
+              "icon": "wrench",
+              "title": {
+                "text": "Equipment Support",
+                "status": "placeholder",
+                "publish": false
+              }
+            }
+          ],
+          "itemComponent": "featureItem",
+          "headingTag": "h2 or h3 according to surrounding semantic structure",
+          "headingVisualStyle": "$tokens.typography.h4",
+          "status": "Four illustrative icon/title slots; exact feature labels and icons require approval.",
+          "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx"
+        },
+        {
+          "id": "about",
+          "component": "imageTextSplit",
+          "background": "$tokens.colors.white",
+          "image": "$assets.introGym",
+          "imageAspectRatio": "4:3",
+          "layout": {
+            "columns": {
+              "desktop": 2,
+              "laptop": 2,
+              "tablet": 1,
+              "mobile": 1
+            },
+            "order": [
+              "image",
+              "copy"
+            ],
+            "gapPx": {
+              "desktop": 50,
+              "laptop": 40,
+              "tablet": 30,
+              "mobile": 25
+            },
+            "alignItems": "center",
+            "mobileImageMaxWidthPx": 410,
+            "mobileCopyMaxWidthPx": 380,
+            "textAlignment": {
+              "desktop": "left",
+              "laptop": "left",
+              "tablet": "center",
+              "mobile": "center"
+            }
+          },
+          "heading": {
+            "tag": "h2",
+            "text": "About TCA Fitness"
+          },
+          "body": {
+            "text": "Introduce the company, its approach to fitness facility projects, and the benefits of a personalized quote.",
+            "status": "placeholder",
+            "publish": false
+          },
+          "action": {
+            "label": "Learn More",
+            "href": "#services",
+            "variant": "outlineLight"
+          },
+          "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx"
+        },
+        {
+          "id": "services",
+          "component": "serviceCardGrid",
+          "background": "$tokens.colors.light",
+          "layout": {
+            "columns": {
+              "desktop": 4,
+              "laptop": 2,
+              "tablet": 2,
+              "mobile": 1
+            },
+            "gapPx": {
+              "desktop": 24,
+              "laptop": 64,
+              "tablet": 64,
+              "mobile": 65
+            },
+            "maxWidthPx": 1310,
+            "mobileMaxWidthPx": 380,
+            "mobileMediaMaxWidthPx": 460,
+            "alignItems": "stretch",
+            "imageOrder": "before cards",
+            "imageAspectRatio": {
+              "desktop": "16:5",
+              "laptop": "16:6",
+              "tablet": "16:7",
+              "mobile": "16:9"
+            },
+            "firstRowOverlapImagePx": {
+              "desktop": 45,
+              "laptop": 45,
+              "tablet": 40,
+              "mobile": 25
+            },
+            "cardIconOverlapPx": 40,
+            "subsequentRowGapIncludesIconOverlap": true
+          },
+          "image": "$assets.servicesGym",
+          "accessibleHeading": {
+            "tag": "h2",
+            "text": "Our Services",
+            "visualDisplay": "visually hidden in preview, because reference shows image then cards without a section heading"
+          },
+          "itemComponent": "serviceCard",
+          "items": [
+            {
+              "icon": "dumbbell",
+              "title": {
+                "text": "Gym Installations",
+                "status": "placeholder",
+                "publish": false
+              },
+              "body": {
+                "text": "Describe the installation service and the types of facilities it supports.",
+                "status": "placeholder",
+                "publish": false
+              },
+              "action": {
+                "label": "Learn More",
+                "href": "#request-a-quote",
+                "variant": "textLink"
+              }
+            },
+            {
+              "icon": "ruler",
+              "title": {
+                "text": "Gym Layout Planning",
+                "status": "placeholder",
+                "publish": false
+              },
+              "body": {
+                "text": "Describe planning for equipment placement, use of space, and project needs.",
+                "status": "placeholder",
+                "publish": false
+              },
+              "action": {
+                "label": "Learn More",
+                "href": "#request-a-quote",
+                "variant": "textLink"
+              }
+            },
+            {
+              "icon": "settings",
+              "title": {
+                "text": "Fitness Equipment Services",
+                "status": "placeholder",
+                "publish": false
+              },
+              "body": {
+                "text": "Add a confirmed description of fitness equipment services.",
+                "status": "placeholder",
+                "publish": false
+              },
+              "action": {
+                "label": "Learn More",
+                "href": "#request-a-quote",
+                "variant": "textLink"
+              }
+            },
+            {
+              "icon": "wrench",
+              "title": {
+                "text": "Equipment Support",
+                "status": "placeholder",
+                "publish": false
+              },
+              "body": {
+                "text": "Fourth service category to be confirmed with the client.",
+                "status": "placeholder",
+                "publish": false
+              },
+              "action": {
+                "label": "Learn More",
+                "href": "#request-a-quote",
+                "variant": "textLink"
+              }
+            }
+          ],
+          "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx"
+        },
+        {
+          "id": "statistics",
+          "component": "statisticsGrid",
+          "background": "$tokens.colors.primary",
+          "backgroundImage": {
+            "asset": "$assets.statisticsGym",
+            "overlay": "$tokens.colors.statisticsOverlay",
+            "fit": "cover",
+            "position": "center"
+          },
+          "columns": {
+            "desktop": 4,
+            "laptop": 2,
+            "tablet": 2,
+            "mobile": 1
+          },
+          "gapPx": {
+            "desktop": 24,
+            "laptop": 30,
+            "tablet": 30,
+            "mobile": 40
+          },
+          "maxWidthPx": 1310,
+          "mobileMaxWidthPx": 300,
+          "alignment": "center",
+          "accessibleHeading": {
+            "tag": "h2",
+            "text": "TCA Fitness at a Glance",
+            "visualDisplay": "visually hidden"
+          },
+          "itemComponent": "statCard",
+          "items": [
+            {
+              "value": null,
+              "previewValue": "75",
+              "previewSuffix": "+",
+              "label": {
+                "text": "Statistic Title",
+                "status": "placeholder",
+                "publish": false
+              },
+              "description": {
+                "text": "Supporting statistic description.",
+                "status": "placeholder",
+                "publish": false
+              }
+            },
+            {
+              "value": null,
+              "previewValue": "75",
+              "previewSuffix": "+",
+              "label": {
+                "text": "Statistic Title",
+                "status": "placeholder",
+                "publish": false
+              },
+              "description": {
+                "text": "Supporting statistic description.",
+                "status": "placeholder",
+                "publish": false
+              }
+            },
+            {
+              "value": null,
+              "previewValue": "75",
+              "previewSuffix": "+",
+              "label": {
+                "text": "Statistic Title",
+                "status": "placeholder",
+                "publish": false
+              },
+              "description": {
+                "text": "Supporting statistic description.",
+                "status": "placeholder",
+                "publish": false
+              }
+            },
+            {
+              "value": null,
+              "previewValue": "75",
+              "previewSuffix": "+",
+              "label": {
+                "text": "Statistic Title",
+                "status": "placeholder",
+                "publish": false
+              },
+              "description": {
+                "text": "Supporting statistic description.",
+                "status": "placeholder",
+                "publish": false
+              }
+            }
+          ],
+          "showPreviewSampleLabel": true,
+          "hideSectionIfNoVerifiedStatistics": true,
+          "status": "The reference numeral 75+ is a typographic example only, not an actual TCA Fitness statistic.",
+          "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx"
+        },
+        {
+          "id": "faq",
+          "component": "accordionSection",
+          "background": "$tokens.colors.white",
+          "alignment": "center",
+          "heading": {
+            "tag": "h2",
+            "text": "Frequently Asked Questions"
+          },
+          "maxWidthPx": {
+            "desktop": 900,
+            "laptop": 850,
+            "tablet": 700,
+            "mobile": 400
+          },
+          "headingGapPx": 35,
+          "accordion": "$components.accordion",
+          "items": [
+            {
+              "question": {
+                "text": "How do I request a quote?",
+                "status": "placeholder",
+                "publish": false
+              },
+              "answer": {
+                "text": "Client-approved answer to be added.",
+                "status": "placeholder",
+                "publish": false
+              }
+            },
+            {
+              "question": {
+                "text": "What types of facilities do you work with?",
+                "status": "placeholder",
+                "publish": false
+              },
+              "answer": {
+                "text": "Client-approved answer to be added.",
+                "status": "placeholder",
+                "publish": false
+              }
+            },
+            {
+              "question": {
+                "text": "Can you help plan my gym layout?",
+                "status": "placeholder",
+                "publish": false
+              },
+              "answer": {
+                "text": "Client-approved answer to be added.",
+                "status": "placeholder",
+                "publish": false
+              }
+            },
+            {
+              "question": {
+                "text": "What services do you provide?",
+                "status": "placeholder",
+                "publish": false
+              },
+              "answer": {
+                "text": "Client-approved answer to be added.",
+                "status": "placeholder",
+                "publish": false
+              }
+            },
+            {
+              "question": {
+                "text": "What areas do you serve?",
+                "status": "placeholder",
+                "publish": false
+              },
+              "answer": {
+                "text": "Client-approved answer to be added.",
+                "status": "placeholder",
+                "publish": false
+              }
+            }
+          ],
+          "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx"
+        },
+        {
+          "id": "service-areas",
+          "component": "imageTextSplit",
+          "background": "$tokens.colors.light",
+          "image": "$assets.serviceAreaMap",
+          "imageAspectRatio": "3:2",
+          "imageFit": "contain",
+          "imageShadow": "none",
+          "layout": {
+            "columns": {
+              "desktop": 2,
+              "laptop": 2,
+              "tablet": 1,
+              "mobile": 1
+            },
+            "order": [
+              "image",
+              "copy"
+            ],
+            "alignItems": "center",
+            "gapPx": {
+              "desktop": 50,
+              "laptop": 40,
+              "tablet": 30,
+              "mobile": 25
+            },
+            "mobileImageMaxWidthPx": 420,
+            "mobileCopyMaxWidthPx": 380,
+            "textAlignment": {
+              "desktop": "left",
+              "laptop": "left",
+              "tablet": "center",
+              "mobile": "center"
+            }
+          },
+          "heading": {
+            "tag": "h2",
+            "text": "Service Areas"
+          },
+          "body": {
+            "text": "Describe the communities and facilities TCA Fitness serves.",
+            "status": "placeholder",
+            "publish": false
+          },
+          "listComponent": "bulletList",
+          "items": [
+            {
+              "text": "Service Area 1",
+              "status": "placeholder",
+              "publish": false
+            },
+            {
+              "text": "Service Area 2",
+              "status": "placeholder",
+              "publish": false
+            },
+            {
+              "text": "Service Area 3",
+              "status": "placeholder",
+              "publish": false
+            },
+            {
+              "text": "Service Area 4",
+              "status": "placeholder",
+              "publish": false
+            },
+            {
+              "text": "Service Area 5",
+              "status": "placeholder",
+              "publish": false
+            }
+          ],
+          "mapInteractive": false,
+          "status": "The Florida-shaped graphic is from the visual reference. Do not claim statewide service or invent counties. The client is preparing a list of communities.",
+          "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx"
+        },
+        {
+          "id": "reviews",
+          "component": "reviewGrid",
+          "background": "$tokens.colors.white",
+          "alignment": "center",
+          "heading": {
+            "tag": "h2",
+            "text": "What Our Clients Say"
+          },
+          "action": {
+            "label": "See Our Reviews",
+            "href": null,
+            "variant": "outlineLight",
+            "status": "Actual review link required; noninteractive in mockup."
+          },
+          "columns": {
+            "desktop": 3,
+            "laptop": 3,
+            "tablet": 1,
+            "mobile": 1
+          },
+          "gapPx": {
+            "desktop": 25,
+            "laptop": 24,
+            "tablet": 25,
+            "mobile": 25
+          },
+          "maxWidthPx": 1310,
+          "mobileCardMaxWidthPx": 340,
+          "itemComponent": "reviewCard",
+          "items": [
+            {
+              "rating": null,
+              "previewStars": 5,
+              "body": {
+                "text": "Verified customer review will appear here.",
+                "status": "placeholder",
+                "publish": false
+              },
+              "author": null
+            },
+            {
+              "rating": null,
+              "previewStars": 5,
+              "body": {
+                "text": "Verified customer review will appear here.",
+                "status": "placeholder",
+                "publish": false
+              },
+              "author": null
+            },
+            {
+              "rating": null,
+              "previewStars": 5,
+              "body": {
+                "text": "Verified customer review will appear here.",
+                "status": "placeholder",
+                "publish": false
+              },
+              "author": null
+            }
+          ],
+          "hideSectionIfNoVerifiedReviews": true,
+          "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx"
+        },
+        {
+          "id": "contact",
+          "component": "imageTextSplit",
+          "background": "$tokens.colors.light",
+          "layout": {
+            "columns": {
+              "desktop": 2,
+              "laptop": 2,
+              "tablet": 1,
+              "mobile": 1
+            },
+            "order": [
+              "copy",
+              "image"
+            ],
+            "gapPx": {
+              "desktop": 50,
+              "laptop": 40,
+              "tablet": 30,
+              "mobile": 25
+            },
+            "alignItems": "center",
+            "mobileImageMaxWidthPx": 420,
+            "mobileCopyMaxWidthPx": 380,
+            "textAlignment": {
+              "desktop": "left",
+              "laptop": "left",
+              "tablet": "center",
+              "mobile": "center"
+            }
+          },
+          "heading": {
+            "tag": "h2",
+            "text": "Ready to Plan Your Gym?"
+          },
+          "body": {
+            "text": "Invite prospective clients to share their gym project and request a personalized quote.",
+            "status": "placeholder",
+            "publish": false
+          },
+          "action": {
+            "label": "Request a Quote",
+            "href": "#request-a-quote",
+            "variant": "outlineLight"
+          },
+          "image": "$assets.closingGym",
+          "imageAspectRatio": "4:3",
+          "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx"
+        },
+        {
+          "id": "footer",
+          "component": "footer",
+          "landmark": "footer",
+          "background": "$tokens.colors.primary",
+          "logo": "$assets.logoLight",
+          "groups": [
+            {
+              "title": "Quick Links",
+              "items": "$site.proposedNavigation",
+              "typography": "$tokens.typography.nav"
+            },
+            {
+              "title": "Contact",
+              "items": [
+                {
+                  "icon": "phone",
+                  "label": "Phone",
+                  "value": null,
+                  "previewValue": "Lorem ipsum",
+                  "status": "Pending client confirmation"
+                },
+                {
+                  "icon": "mail",
+                  "label": "Email",
+                  "value": null,
+                  "previewValue": "Lorem ipsum",
+                  "status": "Pending client confirmation"
+                },
+                {
+                  "icon": "clock",
+                  "label": "Hours",
+                  "value": null,
+                  "source": "$site.contact.hours",
+                  "previewValue": "Lorem ipsum",
+                  "status": "Hours pending client confirmation"
+                },
+                {
+                  "icon": "map-pin",
+                  "label": "Service Area",
+                  "value": null,
+                  "source": "$site.contact.serviceAreas",
+                  "previewValue": "Lorem ipsum dolor sit amet",
+                  "href": "#service-areas",
+                  "status": "Service coverage pending client confirmation"
+                }
+              ],
+              "typography": "$tokens.typography.body"
+            }
+          ],
+          "closingHeading": "Get in Touch",
+          "closingCopy": {
+            "text": "Brief company description and invitation to contact TCA Fitness.",
+            "status": "placeholder",
+            "publish": false
+          },
+          "action": {
+            "label": "Request a Quote",
+            "href": "#request-a-quote",
+            "variant": "outlineDark"
+          },
+          "socialLinks": "$site.contact.socialLinks",
+          "bottomBar": {
+            "copyright": "Copyright © {currentYear} TCA Fitness. All rights reserved.",
+            "links": [
+              {
+                "label": "Privacy Policy",
+                "href": null
+              },
+              {
+                "label": "Sitemap",
+                "href": null
+              }
+            ],
+            "unconfirmedLinksBehavior": "Hide until functional URLs are assigned"
+          },
+          "socialPlacement": "In the Contact group, following the service area row."
+        }
+      ]
+    }
+  },
+  "reviewChecklist": [
+    {
+      "item": "Nunito Sans for all text; 700 headings, buttons and hyperlinks; 400 body and inactive menus; 700 current page; mobile H1–H5 and desktop H1",
+      "status": "confirmed"
+    },
+    {
+      "item": "Brand palette including #0D132D dark navy and separate #0F122C text navy; logo variations still pending",
+      "status": "colors confirmed; logos pending"
+    },
+    {
+      "item": "Review proposed remaining desktop/laptop/tablet typography sizes, H6, smaller-phone scaling and breakpoint widths",
+      "status": "proposed"
+    },
+    {
+      "item": "50px vertical section padding on all breakpoints, 7px component corners, sticky header with 3pt (4 CSS px) yellow divider",
+      "status": "confirmed; implementation not tested"
+    },
+    {
+      "item": "Verify four feature and service card labels, icon choices and page structure",
+      "status": "needs confirmation"
+    },
+    {
+      "item": "Confirm form fields, destination, consent and submission workflow",
+      "status": "needs confirmation"
+    },
+    {
+      "item": "Supply original gym photos, layout plans, logo and accurate service-area map",
+      "status": "pending assets"
+    },
+    {
+      "item": "Supply verified metrics, reviews, contact details, service locations and approved content",
+      "status": "pending client information"
+    },
+    {
+      "item": "Review renders at 320, 375, 390, 500, 768, 1024, 1366, 1440 and 1920 CSS pixels; check no clipping or horizontal scrolling",
+      "status": "not rendered or tested yet"
+    },
+    {
+      "item": "Footer includes phone, email, hours with clock icon, service area with map-pin icon, and Facebook icon. Confirm actual values and URL before launch.",
+      "status": "layout requirements confirmed; client details pending"
+    }
+  ]
+}

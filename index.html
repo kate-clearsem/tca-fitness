@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TCA Fitness homepage design mockup.">
+  <title>TCA Fitness | Homepage Mockup</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="icon-dumbbell" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11M21 21l-1-1M3 3l1 1M18 22l4-4M2 6l4-4M3 10l7-7M14 21l7-7"/></symbol>
+    <symbol id="icon-ruler" viewBox="0 0 24 24"><path d="M21.3 8.7 8.7 21.3a1 1 0 0 1-1.4 0l-4.6-4.6a1 1 0 0 1 0-1.4L15.3 2.7a1 1 0 0 1 1.4 0l4.6 4.6a1 1 0 0 1 0 1.4ZM7.5 10.5l2 2M10.5 7.5l2 2M13.5 4.5l2 2M4.5 13.5l2 2"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.6 2.8-.2-.1a1.7 1.7 0 0 0-1.8.7v.2h-3.3v-.2a1.7 1.7 0 0 0-1.6-1.2 1.7 1.7 0 0 0-1.6 1.2v.2H6.4l-.1-.2a1.7 1.7 0 0 0-1.8-.7l-.2.1-1.6-2.8.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-.9h-.2v-3.2h.2a1.7 1.7 0 0 0 1.5-.9 1.7 1.7 0 0 0-.3-1.9l-.1-.1 1.6-2.8.2.1a1.7 1.7 0 0 0 1.8-.7v-.2h3.3v.2A1.7 1.7 0 0 0 11.2 6a1.7 1.7 0 0 0 1.6-1.2v-.2h3.3l.1.2a1.7 1.7 0 0 0 1.8.7l.2-.1 1.6 2.8-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5.9h.2v3.2h-.2a1.7 1.7 0 0 0-1.5.9Z"/></symbol>
+    <symbol id="icon-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a6 6 0 0 1-7.9 7.9l-7.1 7.1a2.1 2.1 0 0 1-3-3l7.1-7.1a6 6 0 0 1 7.9-7.9z"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L9.1 11a16 16 0 0 0 4 4l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 1.9Z"/></symbol>
+    <symbol id="icon-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="icon-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo-link" href="#home" aria-label="TCA Fitness home"><img src="assets/logo/TCA_Logo.png" alt="TCA Fitness"></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#home" aria-current="page">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#service-areas">Service Areas</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-outline-dark header-quote" href="#request-a-quote">Request a Quote</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg class="icon" aria-hidden="true"><use href="#icon-menu"></use></svg></button>
+    </div>
+    <nav id="mobile-menu" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#home" aria-current="page">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#service-areas">Service Areas</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-dark" id="home">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">TCA Fitness</p>
+          <h1>Lorem Ipsum Dolor Sit Amet</h1>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <div class="hero-links"><a class="text-link" href="#about">About Us</a><a class="text-link" href="#services">Our Services</a></div>
+        </div>
+        <div class="quote-card" id="request-a-quote">
+          <h2>Request a Quote</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+          <form id="quote-form">
+            <div class="form-field"><label for="name">Name <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required></div>
+            <div class="form-field"><label for="email">Email <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+            <div class="form-field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+            <div class="form-field"><label for="location">Project Location</label><input id="location" name="location" autocomplete="off"></div>
+            <div class="form-field"><label for="details">Tell Us About Your Project <span aria-hidden="true">*</span></label><textarea id="details" name="details" required></textarea></div>
+            <button class="button button-outline" type="submit">Request a Quote</button>
+            <p class="form-note" id="form-message" role="status">Preview only. This form does not send information.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="features section-dark" aria-label="Features">
+      <div class="container feature-grid">
+        <div class="feature"><svg class="icon" aria-hidden="true"><use href="#icon-dumbbell"></use></svg><h2>Lorem Ipsum</h2></div>
+        <div class="feature"><svg class="icon" aria-hidden="true"><use href="#icon-ruler"></use></svg><h2>Dolor Sit Amet</h2></div>
+        <div class="feature"><svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg><h2>Consectetur</h2></div>
+        <div class="feature"><svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg><h2>Adipiscing Elit</h2></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container split">
+        <img class="section-image" src="assets/images/788820787_981234338324963_6429061091993155768_n.jpg" alt="Fitness equipment in a gym" loading="lazy">
+        <div class="split-copy">
+          <p class="eyebrow">About Us</p><h2>Lorem Ipsum Dolor Sit Amet</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+          <a class="button button-outline" href="#services">Explore Our Services</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="services">
+      <div class="container">
+        <h2 class="visually-hidden">Our Services</h2>
+        <img class="services-image" src="assets/images/481898601_534846646297070_7712898271657055622_n.jpg" alt="Cardio equipment in a fitness facility" loading="lazy">
+        <div class="service-grid">
+          <article class="service-card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#icon-dumbbell"></use></svg></div><h3>Lorem Ipsum Dolor</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p><a class="text-link" href="#request-a-quote">Request a Quote</a></article>
+          <article class="service-card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#icon-ruler"></use></svg></div><h3>Sit Amet Elit</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p><a class="text-link" href="#request-a-quote">Request a Quote</a></article>
+          <article class="service-card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#icon-settings"></use></svg></div><h3>Consectetur Ipsum</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p><a class="text-link" href="#request-a-quote">Request a Quote</a></article>
+          <article class="service-card"><div class="icon-tile"><svg class="icon" aria-hidden="true"><use href="#icon-wrench"></use></svg></div><h3>Dolor Sit Amet</h3><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p><a class="text-link" href="#request-a-quote">Request a Quote</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section statistics section-dark" aria-labelledby="statistics-title">
+      <div class="container">
+        <h2 class="visually-hidden" id="statistics-title">Sample Statistics</h2>
+        <div class="stats-grid">
+          <article class="stat-card"><p class="sample-label">Sample statistic</p><p class="stat-number">75<span>+</span></p><h3>Lorem Ipsum</h3><p>Lorem ipsum dolor sit amet, consectetur.</p></article>
+          <article class="stat-card"><p class="sample-label">Sample statistic</p><p class="stat-number">75<span>+</span></p><h3>Dolor Sit Amet</h3><p>Lorem ipsum dolor sit amet, consectetur.</p></article>
+          <article class="stat-card"><p class="sample-label">Sample statistic</p><p class="stat-number">75<span>+</span></p><h3>Consectetur</h3><p>Lorem ipsum dolor sit amet, consectetur.</p></article>
+          <article class="stat-card"><p class="sample-label">Sample statistic</p><p class="stat-number">75<span>+</span></p><h3>Adipiscing Elit</h3><p>Lorem ipsum dolor sit amet, consectetur.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <p class="eyebrow">Frequently Asked Questions</p><h2>Lorem Ipsum Dolor Sit Amet</h2>
+        <div class="accordion">
+          <div class="accordion-item"><h3><button type="button" aria-expanded="true" aria-controls="answer-1">Lorem ipsum dolor sit amet?<span aria-hidden="true">−</span></button></h3><div class="accordion-panel" id="answer-1"><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
+          <div class="accordion-item"><h3><button type="button" aria-expanded="false" aria-controls="answer-2">Consectetur adipiscing elit?<span aria-hidden="true">+</span></button></h3><div class="accordion-panel" id="answer-2" hidden><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
+          <div class="accordion-item"><h3><button type="button" aria-expanded="false" aria-controls="answer-3">Sed do eiusmod tempor?<span aria-hidden="true">+</span></button></h3><div class="accordion-panel" id="answer-3" hidden><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
+          <div class="accordion-item"><h3><button type="button" aria-expanded="false" aria-controls="answer-4">Incididunt ut labore et dolore?<span aria-hidden="true">+</span></button></h3><div class="accordion-panel" id="answer-4" hidden><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
+          <div class="accordion-item"><h3><button type="button" aria-expanded="false" aria-controls="answer-5">Magna aliqua ut enim?<span aria-hidden="true">+</span></button></h3><div class="accordion-panel" id="answer-5" hidden><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="service-areas">
+      <div class="container split">
+        <div class="map-placeholder" role="img" aria-label="Service area map placeholder; coverage to be confirmed"><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg><span>Service Area Map</span><small>Map and coverage pending confirmation</small></div>
+        <div class="split-copy">
+          <p class="eyebrow">Service Areas</p><h2>Lorem Ipsum Dolor Sit Amet</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          <ul class="area-list"><li>Lorem ipsum dolor</li><li>Sit amet consectetur</li><li>Adipiscing elit</li><li>Sed do eiusmod</li><li>Tempor incididunt</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <p class="eyebrow">Testimonials</p><h2>Lorem Ipsum Dolor Sit Amet</h2>
+        <span class="button button-outline placeholder-button" aria-label="See our reviews, link pending">See Our Reviews</span>
+        <div class="review-grid">
+          <article class="review-card"><p class="sample-label">Sample testimonial</p><div class="stars" aria-label="Five sample stars">★★★★★</div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></article>
+          <article class="review-card"><p class="sample-label">Sample testimonial</p><div class="stars" aria-label="Five sample stars">★★★★★</div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></article>
+          <article class="review-card"><p class="sample-label">Sample testimonial</p><div class="stars" aria-label="Five sample stars">★★★★★</div><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="contact">
+      <div class="container split">
+        <div class="split-copy"><p class="eyebrow">Contact Us</p><h2>Lorem Ipsum Dolor Sit Amet</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><a class="button button-outline" href="#request-a-quote">Request a Quote</a></div>
+        <img class="section-image" src="assets/images/788764670_981234964991567_8649460208565935442_n.jpg" alt="Fitness equipment arranged in a gym" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section-dark">
+    <div class="container footer-grid">
+      <div class="footer-brand"><a class="footer-logo" href="#home" aria-label="TCA Fitness home"><img src="assets/logo/TCA_Logo.png" alt="TCA Fitness"></a><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p><a class="button button-outline-dark" href="#request-a-quote">Request a Quote</a></div>
+      <div class="footer-links"><h2>Quick Links</h2><nav aria-label="Footer navigation"><a href="#home" aria-current="page">Home</a><a href="#about">About Us</a><a href="#services">Services</a><a href="#service-areas">Service Areas</a><a href="#contact">Contact</a></nav></div>
+      <div class="footer-contact"><h2>Contact</h2><ul><li><svg class="icon" aria-hidden="true"><use href="#icon-phone"></use></svg><span>Phone: (202) 555-0100 (sample)</span></li><li><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg><span>Email: hello@example.com (sample)</span></li><li><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg><span>Hours: Pending confirmation</span></li><li><svg class="icon" aria-hidden="true"><use href="#icon-map-pin"></use></svg><span>Service Area: Pending confirmation</span></li></ul><span class="social-placeholder" aria-label="Facebook link pending"><svg class="icon" aria-hidden="true"><use href="#icon-facebook"></use></svg><span>Facebook</span></span></div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>Copyright © <span id="year">2026</span> TCA Fitness. All rights reserved.</p><span>HTML Sitemap (pending)</span></div></div>
+  </footer>
+</body>
+</html>
