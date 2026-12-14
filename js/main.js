@@ -33,3 +33,39 @@ window.addEventListener("scroll", requestFlowUpdate, { passive: true });
 window.addEventListener("resize", requestFlowUpdate);
 reduceMotion.addEventListener("change", requestFlowUpdate);
 updateFlow();
+
+const statsSection = document.querySelector(".statistics");
+const statValues = document.querySelectorAll(".stat-value");
+
+if (statsSection && statValues.length && "IntersectionObserver" in window && !reduceMotion.matches) {
+  const duration = 1500;
+  const stagger = 150;
+  const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+  const counters = Array.from(statValues, (value, index) => ({
+    live: value.querySelector(".stat-live"),
+    target: Number(value.dataset.count),
+    delay: index * stagger
+  }));
+
+  counters.forEach(({ live }) => { live.textContent = "0"; });
+
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    observer.disconnect();
+    const start = performance.now();
+
+    function tick(now) {
+      let running = false;
+      counters.forEach(({ live, target, delay }) => {
+        const progress = Math.min(Math.max((now - start - delay) / duration, 0), 1);
+        live.textContent = Math.round(target * easeOutCubic(progress));
+        if (progress < 1) running = true;
+      });
+      if (running) window.requestAnimationFrame(tick);
+    }
+
+    window.requestAnimationFrame(tick);
+  }, { threshold: 0.35 });
+
+  observer.observe(statsSection);
+}

@@ -253,7 +253,7 @@
         "lineHeight": 1.0,
         "fontFamily": "$tokens.typography.families.headings",
         "letterSpacingPx": -1,
-        "color": "$tokens.colors.heading"
+        "color": "$tokens.colors.text"
       },
       "formLabel": {
         "fontSizePx": {
@@ -466,7 +466,19 @@
     "motion": {
       "durationMs": 180,
       "easing": "ease-in-out",
-      "respectPrefersReducedMotion": true
+      "respectPrefersReducedMotion": true,
+      "numberTicker": {
+        "trigger": "Statistics section scrolls into view (IntersectionObserver, 35% visible)",
+        "from": 0,
+        "durationMs": 1500,
+        "easing": "ease-out cubic (smooth deceleration toward final value)",
+        "staggerMs": 150,
+        "plusSymbol": "stationary; only the number counts",
+        "playOnce": true,
+        "layoutShiftPrevention": "Final value is rendered as a hidden sizer; tabular numerals; counting digits right-aligned beside the plus",
+        "reducedMotion": "Show final values immediately with no animation",
+        "implementation": "Vanilla JavaScript with IntersectionObserver and requestAnimationFrame; no libraries"
+      }
     }
   },
   "components": {
@@ -725,30 +737,27 @@
       "buttonVariant": "textLink"
     },
     "statCard": {
-      "background": "$tokens.colors.light",
-      "maxWidthPx": {
-        "desktop": 310,
-        "laptop": 310,
-        "tablet": 340,
-        "mobile": 300
-      },
+      "background": "$tokens.colors.white",
       "width": "100%",
       "paddingPx": {
         "desktop": 28,
-        "laptop": 25,
+        "laptop": 28,
         "tablet": 25,
         "mobile": 25
       },
       "borderRadiusPx": "$tokens.radiiPx.card",
-      "boxShadow": "$tokens.shadows.card",
+      "boxShadow": "none",
       "alignment": "left",
+      "textColor": "$tokens.colors.text",
       "numberStyle": "$tokens.typography.statistic",
+      "numberColor": "$tokens.colors.text",
       "suffixColor": "$tokens.colors.accent",
       "labelStyle": "$tokens.typography.h4",
-      "descriptionStyle": "$tokens.typography.body",
+      "labelFontSizeLaptopNote": "At 1024px and wider, label size is clamp(22px, 2.3vw, h4 size) so four equal-width cards fit in one row.",
       "numberToLabelGapPx": 8,
-      "labelToDescriptionGapPx": 8,
-      "equalHeightPerRow": true
+      "equalHeightPerRow": true,
+      "equalWidth": true,
+      "tickerAnimation": "$tokens.motion.numberTicker"
     },
     "accordion": {
       "headerBackground": "$tokens.colors.accent",
@@ -1436,13 +1445,13 @@
           },
           "columns": {
             "desktop": 4,
-            "laptop": 2,
+            "laptop": 4,
             "tablet": 2,
             "mobile": 1
           },
           "gapPx": {
             "desktop": 24,
-            "laptop": 30,
+            "laptop": 24,
             "tablet": 30,
             "mobile": 40
           },
@@ -1457,69 +1466,33 @@
           "itemComponent": "statCard",
           "items": [
             {
-              "value": null,
-              "previewValue": "75",
-              "previewSuffix": "+",
+              "value": 30,
+              "suffix": "+",
               "label": {
-                "text": "Statistic Title",
-                "status": "placeholder",
-                "publish": false
-              },
-              "description": {
-                "text": "Supporting statistic description.",
-                "status": "placeholder",
-                "publish": false
+                "text": "Years in Business"
               }
             },
             {
-              "value": null,
-              "previewValue": "75",
-              "previewSuffix": "+",
+              "value": 5,
               "label": {
-                "text": "Statistic Title",
-                "status": "placeholder",
-                "publish": false
-              },
-              "description": {
-                "text": "Supporting statistic description.",
-                "status": "placeholder",
-                "publish": false
+                "text": "Counties Served"
               }
             },
             {
-              "value": null,
-              "previewValue": "75",
-              "previewSuffix": "+",
+              "value": 2,
               "label": {
-                "text": "Statistic Title",
-                "status": "placeholder",
-                "publish": false
-              },
-              "description": {
-                "text": "Supporting statistic description.",
-                "status": "placeholder",
-                "publish": false
+                "text": "Generations of Expertise"
               }
             },
             {
-              "value": null,
-              "previewValue": "75",
-              "previewSuffix": "+",
+              "value": 4,
               "label": {
-                "text": "Statistic Title",
-                "status": "placeholder",
-                "publish": false
-              },
-              "description": {
-                "text": "Supporting statistic description.",
-                "status": "placeholder",
-                "publish": false
+                "text": "Core Fitness Services"
               }
             }
           ],
-          "showPreviewSampleLabel": true,
           "hideSectionIfNoVerifiedStatistics": true,
-          "status": "The reference numeral 75+ is a typographic example only, not an actual TCA Fitness statistic.",
+          "status": "Statistics approved for the homepage mockup: 30+ Years in Business, 5 Counties Served, 2 Generations of Expertise, 4 Core Fitness Services.",
           "paddingBlockPx": "$tokens.layout.sectionPaddingBlockPx"
         },
         {

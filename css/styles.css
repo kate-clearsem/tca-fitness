@@ -113,12 +113,13 @@ button { cursor: default; }
 .service-card .text-link { margin-top: auto; padding-top: 24px; }
 .statistics { background: linear-gradient(rgba(13, 19, 45, .8), rgba(13, 19, 45, .8)), url("../assets/images/788820787_981234338324963_6429061091993155768_n.jpg") center / cover no-repeat, var(--navy); }
 .stats-grid { display: grid; width: min(100%, 300px); gap: 40px; margin-inline: auto; }
-.stat-card { padding: 25px; border-radius: var(--radius); background: var(--light); color: var(--text); box-shadow: 0 3px 10px rgba(13, 19, 45, .08); }
-.sample-label { font-size: 14px; line-height: 1.5; }
-.stat-number { font-size: var(--stat); font-weight: 700; line-height: 1; letter-spacing: -1px; }
-.stat-number span { color: var(--gold); }
-.stat-card h3 { margin-top: 8px; font-size: var(--h4); line-height: 1.25; }
-.stat-card h3 + p { margin-top: 8px; }
+.stat-card { padding: 25px; border-radius: var(--radius); background: var(--white); color: #0f122c; text-align: left; }
+.stat-number { display: flex; align-items: baseline; font-size: var(--stat); font-weight: 700; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.stat-value { display: inline-grid; }
+.stat-sizer, .stat-live { grid-area: 1 / 1; justify-self: end; }
+.stat-sizer { visibility: hidden; }
+.stat-plus { color: var(--gold); }
+.stat-card h3 { margin-top: 8px; font-size: var(--h4); line-height: 1.25; overflow-wrap: break-word; }
 
 .faq-container { max-width: 900px; text-align: center; }
 .accordion { display: grid; gap: 10px; margin-top: 35px; text-align: left; }
@@ -191,6 +192,8 @@ button { cursor: default; }
   .footer-logo, .footer-brand p { margin-left: 0; }
 }
 @media (min-width: 1024px) {
+  .stats-grid { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .stat-card h3 { font-size: clamp(22px, 2.3vw, var(--h4)); }
   :root { --gutter: 30px; --header-height: 88px; --h1: 70px; --h2: 60px; --h3: 42px; --h4: 36px; --h5: 28px; --stat: 85px; }
   .header-inner { min-height: 84px; gap: 25px; }
   .logo-link { width: 155px; }
@@ -230,7 +233,6 @@ button { cursor: default; }
   .service-grid { width: calc(100% - 40px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
   .service-card { padding: 60px 40px 40px; }
   .icon-tile { top: -45px; width: 96px; height: 96px; }
-  .stats-grid { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .stat-card { padding: 28px; }
   .review-card { padding: 35px; }
   .footer-logo { width: 200px; }
